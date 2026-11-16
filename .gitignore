@@ -3,6 +3,7 @@ public/data/*
 public/static/*.js
 public/static/*.css
 public/index.html
+data/nginx
 venv
 .venv
 .ruff_cache

@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!--# if expr="$readable_name" -->
+    <title><!--# echo var="readable_name" --> -- <!--# echo var="subtitle" --> -- Reportworm Champs</title>
+    <meta name="description" content="Combined stats and info for <!--# echo var='readable_name' --> in all Pokemon Champions events!" />
+<!--# else -->
     <title>Reportworm Champs -- Combined VGC stats for Pokemon Champions</title>
-
     <meta name="description" content="Reportworm Champs has combined player and Pokemon stats for all Pokemon Champions VGC events!" />
+<!--# endif -->
 
     <meta name="keywords" content="Pokemon, VGC, VGC stats, VGC regional, Pokemon Video Game Championship, Pokemon events, Pokemon Champions, Pokemon regional stats, reportworm" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />

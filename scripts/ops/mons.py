@@ -96,7 +96,7 @@ class MonStats():
 
                     self.all_mons[mon_code] = Mon(
                         code=mon_code,
-                        name=mon['altname'] if len(mega_form) else mon['name'],
+                        name=mon['alt']['name'] if mon['alt'] and len(mega_form) else mon['name'],
                         dex=dex,
                     )
 

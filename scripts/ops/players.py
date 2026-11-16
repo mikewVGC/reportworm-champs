@@ -93,7 +93,7 @@ class PlayerStats():
                     self.all_players[pcode].get_info('all').mons[mon_code] = {
                         "name": mon['name'],
                         "code": mon_code,
-                        "altcode": mon['altcode'],
+                        "altcode": mon['alt']['code'] if mon['alt'] else '',
                         "dex": mon['dex'],
                         "total": 0
                     }

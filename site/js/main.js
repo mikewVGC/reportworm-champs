@@ -420,6 +420,8 @@ export default {
 
                 this.monSeasons = [ ...new Set(this.monStats.events.map(i => i.year)) ];
                 this.monRegs = [ ...new Set(this.monStats.events.map(i => i.format)) ];
+
+                document.title = `${this.monStats.name} -- Pokemon Info -- Reportworm Champs`;
             });
         },
 
@@ -501,6 +503,8 @@ export default {
                 return r.json();
             }).then(d => {
                 this.player = d;
+
+                document.title = `${this.player.name} -- Player Info -- Reportworm Champs`;
             });
         },
 
@@ -568,6 +572,9 @@ export default {
         'home': {
             template: '#home-template',
             props: [ 'showCredits' ],
+            created: function() {
+                document.title = `Reportworm Champs -- Combined VGC stats for Pokemon Champions`;
+            },
             emits: [
                 'search',
             ],
@@ -589,6 +596,9 @@ export default {
                 'seasons',
                 'rulesets',
             ],
+            created: function() {
+                document.title = `Pokemon Stats -- Reportworm Champs`;
+            },
             emits: [
                 'search',
             ],
@@ -773,6 +783,9 @@ export default {
         'players-list': {
             template: '#players-list-template',
             props: [ 'searchTopPlayers', 'showTopPlayerCriteria', 'topPlayerSearchStr' ],
+            created: function() {
+                document.title = `Top Players -- Reportworm Champs`;
+            },
             emits: [ 'search' ],
             mounted: function() {
                 this.$parent.getPlayers();
@@ -804,6 +817,9 @@ export default {
         'players-search': {
             template: '#players-search-template',
             props: [ 'playerSearch', 'searchPlayers', 'playerSearchStr' ],
+            created: function() {
+                document.title = `All Player Search -- Reportworm Champs`;
+            },
             emits: [ 'search' ],
             mounted: function() {
                 this.$parent.getPlayerSearch();
