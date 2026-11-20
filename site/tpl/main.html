@@ -521,7 +521,9 @@ __TPL_HEAD__
 
 <template id="player-template">
 
-    <h2>{{ player.name }} &mdash; Player Info</h2>
+    <div class="info-box" v-if="playerNotFound" v-cloak><strong>This player could not be found.</strong> Maybe try player search?</div>
+
+    <h2>{{ playerNotFound ? "Unknown Player" : player.name }} &mdash; Player Info</h2>
 
     <div v-if="player.wins" class="winner-banner">
         <p>Winner of <strong>{{ player.wins }}</strong> event<span v-if="player.wins > 1">s</span>!</p>
@@ -602,63 +604,67 @@ __TPL_HEAD__
 
     </div>
 
-    <h2>Event Results</h2>
+    <div v-if="player.events && player.events.length">
 
-    <div class="table-filters">
-        <label>Filter Events:</label>
-        <select @change="filterPlayerEvents" :value="playerEventFilter">
-            <option value="all">All Events</option>
-            <option value="points">Earned Points</option>
-            <option value="phase2">Made Phase 2</option>
-            <option value="cut">Top Cut</option>
-        </select>
+        <h2>Event Results</h2>
+
+        <div class="table-filters">
+            <label>Filter Events:</label>
+            <select @change="filterPlayerEvents" :value="playerEventFilter">
+                <option value="all">All Events</option>
+                <option value="points">Earned Points</option>
+                <option value="phase2">Made Phase 2</option>
+                <option value="cut">Top Cut</option>
+            </select>
+        </div>
+
+        <table id="attended-events">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th colspan="2">Finish</th>
+                    <th>Points</th>
+                    <th colspan="3">Record</th>
+                    <th>Team</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="event in filterEvents(player.events)">
+                    <td>
+                        <a 
+                            :href="`https://standings.reportworm.com/${event.year}/${event.code}/player/${player.code}`"
+                            target="_blank"
+                            data-pass="1"
+                        >{{ event.name }}<div class="sm-icon ext-link-icon"></div></a><br />
+                        <span>{{ event.year }} &mdash; {{ event.format }}</span>
+                    </td>
+                    <td>{{ event.result }}</td>
+                    <td><span class="smpct">of {{ event.players }}</span></td>
+                    <td>{{ event.points }}</td>
+                    <td>{{ event.w }}</td>
+                    <td>-</td>
+                    <td>{{ event.l }}</td>
+                    <td>
+                        <a 
+                            :href="`https://standings.reportworm.com/${event.year}/${event.code}/player/${player.code}`"
+                            target="_blank"
+                            data-pass="1"
+                        >
+                            <div
+                                v-for="mon in event.team"
+                                class="monicon"
+                                :style="{ backgroundPosition: getSpritePos(mon) }"
+                            ></div>
+                        </a>
+                    </td>
+                </tr>
+                <tr v-if="player.events && filterEvents(player.events).length < 1">
+                    <td colspan="8">No events fit this criteria</td>
+                </tr>
+            </tbody>
+        </table>
+
     </div>
-
-    <table id="attended-events">
-        <thead>
-            <tr>
-                <th>Event</th>
-                <th colspan="2">Finish</th>
-                <th>Points</th>
-                <th colspan="3">Record</th>
-                <th>Team</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr v-for="event in filterEvents(player.events)">
-                <td>
-                    <a 
-                        :href="`https://standings.reportworm.com/${event.year}/${event.code}/player/${player.code}`"
-                        target="_blank"
-                        data-pass="1"
-                    >{{ event.name }}<div class="sm-icon ext-link-icon"></div></a><br />
-                    <span>{{ event.year }} &mdash; {{ event.format }}</span>
-                </td>
-                <td>{{ event.result }}</td>
-                <td><span class="smpct">of {{ event.players }}</span></td>
-                <td>{{ event.points }}</td>
-                <td>{{ event.w }}</td>
-                <td>-</td>
-                <td>{{ event.l }}</td>
-                <td>
-                    <a 
-                        :href="`https://standings.reportworm.com/${event.year}/${event.code}/player/${player.code}`"
-                        target="_blank"
-                        data-pass="1"
-                    >
-                        <div
-                            v-for="mon in event.team"
-                            class="monicon"
-                            :style="{ backgroundPosition: getSpritePos(mon) }"
-                        ></div>
-                    </a>
-                </td>
-            </tr>
-            <tr v-if="player.events && filterEvents(player.events).length < 1">
-                <td colspan="8">No events fit this criteria</td>
-            </tr>
-        </tbody>
-    </table>
 
 </template>
 

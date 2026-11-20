@@ -41,6 +41,7 @@ export default {
             player: {},
             playerLoaded: false,
             playerEventFilter: 'all',
+            playerNotFound: false,
 
             resultsFilter: {
                 season: 'all',
@@ -144,6 +145,7 @@ export default {
                         playerCode: this.playerCode,
                         player: this.player,
                         playerEventFilter: this.playerEventFilter,
+                        playerNotFound: this.playerNotFound,
                     };
 
                 case 'events':
@@ -494,13 +496,14 @@ export default {
             }
 
             this.playerLoaded = false;
+            this.playerNotFound = false;
 
             fetch(`/api/v1/player/${code}`, {
                 method: "GET",
                 headers: { "Content-type": "application/json" },
             }).then(r => {
                 if (!r.ok) {
-                    // do something...
+                    this.playerNotFound = true;
                 }
 
                 this.playerLoaded = true;
@@ -840,7 +843,7 @@ export default {
         },
         'player': {
             template: '#player-template',
-            props: [ 'player', 'playerCode', 'playerEventFilter' ],
+            props: [ 'player', 'playerCode', 'playerEventFilter', 'playerNotFound' ],
             emits: [ 'search' ],
             mounted: function() {
                 let chunks = this.$parent.currentRoute.split('/');
