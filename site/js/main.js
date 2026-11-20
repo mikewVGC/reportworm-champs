@@ -401,8 +401,13 @@ export default {
                 method: "GET",
                 headers: { "Content-type": "application/json" },
             }).then(r => {
-                if (!r.ok) {
-                    // do something...
+                if (!r.ok && !code.endsWith('mega')) {
+                    // load the mega instead
+                    this.getMon(`${code}mega`);
+                    return {};
+                } else if (!r.ok) {
+                    document.location = '/mons/all';
+                    return;
                 }
 
                 this.monLoaded = true;
