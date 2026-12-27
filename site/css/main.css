@@ -14,43 +14,6 @@ main#app {
     position: relative;
 }
 
-nav#sites-nav {
-    font-size: .8em;
-    background: #F8F8F8;
-    border: 1px solid #000;
-    border-radius: .5em;
-    margin: .75em 0 1em 0;
-    text-align: center;
-}
-
-nav#sites-nav a {
-    color: #000;
-}
-
-nav#sites-nav div {
-    display: inline-block;
-}
-
-nav#sites-nav div.active {
-    background: #FFFFFF;
-    font-weight: bold;
-    border: 1px solid #444444;
-    border-top: 0;
-    border-bottom: 0;
-    border-radius: .5em .5em 0 0;
-    position: relative;
-    top: 1px;
-}
-
-nav#sites-nav div a {
-    display: block;
-    padding: .75em .75em;
-}
-
-nav#sites-nav div.active a {
-    text-decoration: none;
-}
-
 #menu-toggle {
     display: none;
 }
@@ -577,37 +540,6 @@ table#players-list td:nth-child(2) {
         margin: 0;
     }
 
-    nav#sites-nav {
-        margin: .5em;
-        padding: .5em .25em;
-        border-radius: .25em;
-    }
-
-    nav#sites-nav a {
-    }
-
-    nav#sites-nav div {
-        display: block;
-        text-align: left;
-    }
-
-    nav#sites-nav .nav-items {
-        display: none;
-    }
-
-    nav#sites-nav div.active {
-        border-radius: 0;
-        border: 0;
-        border-top: 1px solid #000000;
-        border-bottom: 1px solid #000000;
-    }
-
-    nav#sites-nav div a {
-    }
-
-    nav#sites-nav div.active a {
-    }
-
     .menu-icon {
         display: flex;
         flex-direction: column;
@@ -951,25 +883,8 @@ table#players-list td:nth-child(2) {
         color: #4FC3F7;
     }
 
-    nav#sites-nav, nav#main-nav {
-        background: #303038;
-        border: 1px solid #88888A;
-    }
-
-    nav#sites-nav a {
-        color: #FFFFFF;
-    }
-
     nav#main-nav div {
         border-right: 1px solid #E8E8E8;
-    }
-
-    nav#sites-nav div.active {
-        background: #212121;
-        font-weight: bold;
-        border: 1px solid #88888A;
-        border-top: 0;
-        border-bottom: 0;
     }
 
     input {
